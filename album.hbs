@@ -73,6 +73,8 @@
         var el = items[index];
         var body = infoPanel.querySelector('.lg-info-body');
         if (!el) { body.innerHTML = ''; return; }
+        infoPanel.querySelector('.lg-info-header h3').textContent =
+          el.tagName === 'LI' ? 'Video Information' : 'Image Information';
         var d = el.dataset;
         var html = '';
         html += fieldRow('Filename', d.caption);
