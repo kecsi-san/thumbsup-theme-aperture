@@ -80,7 +80,7 @@ Any static-site host works — this repo's own gallery is synced to S3 after eac
 
 ## License
 
-Template files (everything outside `public/`) are MIT.
+Template files (everything outside `public/`) are [MIT](LICENSE).
 
 Libraries used:
 - thumbsup — MIT

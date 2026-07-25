@@ -1,4 +1,12 @@
 {
+  "name": "thumbsup-theme-photoarchive2",
+  "version": "1.0.0",
+  "description": "Custom thumbsup theme: lightGallery lightbox with EXIF/GPS sidebar, dark/light + B&W themes, justified photo grid, full video support",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kecsi-san/thumbsup-theme-photoarchive2.git"
+  },
   "dependencies": {
     "moment": "^2.30.1"
   }
