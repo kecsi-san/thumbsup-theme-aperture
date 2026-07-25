@@ -1,0 +1,35 @@
+--- a/src/model/album.js	1985-10-26 09:15:00.000000000 +0100
++++ b/src/model/album.js	2026-07-24 23:50:32.553413989 +0200
+@@ -17,9 +17,31 @@
+ const PREVIEW_COUNT = 10
+ const SLUGIFY_OPTIONS = { replacement: '-', remove: /[*+~.()'"!:@]/g }
+ 
++// Prefer the date embedded in the album/folder name (YYYYMMDD-, YYYYMM-,
++// or a bare YYYY year-grouping folder) over the aggregated EXIF stats when
++// sorting albums. Aggregated stats.fromDate is just min(file dates), which
++// a single (or even a majority of) camera-clock-reset photos can drag
++// wildly off - e.g. a dead camera battery resetting to 2000-01-01 mid-trip.
++// Folder names are a much more reliable source of truth here since every
++// album is consistently named with its real start date by convention.
++// Falls back to the old stats-based behavior if the name does not match.
++function titleDate (album) {
++  const title = album.title || ''
++  let m = title.match(/^(\d{4})(\d{2})(\d{2})-/)
++  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3])
++  m = title.match(/^(\d{4})(\d{2})-/)
++  if (m) return Date.UTC(+m[1], +m[2] - 1, 1)
++  m = title.match(/^(\d{4})$/)
++  if (m) return Date.UTC(+m[1], 0, 1)
++  return null
++}
++
+ const SORT_ALBUMS_BY = {
+   title: function (album) { return album.title },
+-  'start-date': function (album) { return album.stats.fromDate },
++  'start-date': function (album) {
++    const fromTitle = titleDate(album)
++    return fromTitle !== null ? fromTitle : album.stats.fromDate
++  },
+   'end-date': function (album) { return album.stats.toDate }
+ }
+ 

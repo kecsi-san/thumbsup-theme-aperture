@@ -1,0 +1,12 @@
+--- a/src/model/metadata.js	1985-10-26 09:15:00.000000000 +0100
++++ b/src/model/metadata.js	2026-07-24 13:32:08.044048151 +0200
+@@ -35,6 +35,9 @@
+     const size = dimensions(exiftool)
+     this.width = size.width
+     this.height = size.height
++    this.duration = tagValue(exiftool, 'QuickTime', 'Duration')
++    this.videoCodec = tagValue(exiftool, 'QuickTime', 'CompressorID')
++    this.bitrate = tagValue(exiftool, 'Composite', 'AvgBitrate')
+     this.exif = opts ? (opts.embedExif ? exiftool.EXIF : undefined) : undefined
+     // metadata could also include fields like
+     //  - lat = 51.5

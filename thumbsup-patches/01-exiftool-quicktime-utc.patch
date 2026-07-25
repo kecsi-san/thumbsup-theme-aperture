@@ -1,0 +1,17 @@
+--- a/src/components/exiftool/stream.js	1985-10-26 09:15:00.000000000 +0100
++++ b/src/components/exiftool/stream.js	2026-07-24 13:30:49.024238219 +0200
+@@ -18,6 +18,14 @@
+     '-c', // specify format for GPS lat/long
+     '%+.6f', // lat/long = float values
+     '-struct', // preserve XMP structure
++    '-api', // pass an exiftool API option
++    'QuickTimeUTC=1', // interpret QuickTime/MP4 UTC timestamps (CreateDate etc.)
++                       // as UTC and convert to local time - without this,
++                       // videos whose only timestamp tag is the bare
++                       // QuickTime:CreateDate (no timezone-aware
++                       // CreationDate/ContentCreateDate) get read as if
++                       // that UTC value were already local time, throwing
++                       // off both the displayed date and album sort order
+     '-json', // JSON output
+     '-charset', // allow UTF8 filenames
+     'filename=utf8', // allow UTF8 filenames
