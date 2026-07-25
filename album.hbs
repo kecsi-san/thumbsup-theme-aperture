@@ -79,6 +79,10 @@
         var html = '';
         html += fieldRow('Filename', d.caption);
         html += fieldRow('Date Taken', d.dateTaken);
+        html += fieldRow('Resolution', (d.width && d.height) ? (d.width + ' × ' + d.height) : '');
+        html += fieldRow('Duration', d.duration);
+        html += fieldRow('Video Codec', d.videoCodec);
+        html += fieldRow('Bitrate', d.bitrate);
         html += fieldRow('Aperture', d.fnumber ? 'f/' + d.fnumber : '');
         html += fieldRow('Exposure', d.exposuretime ? d.exposuretime + ' sec' : '');
         html += fieldRow('ISO', d.isospeedratings);

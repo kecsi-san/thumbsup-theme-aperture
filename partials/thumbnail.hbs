@@ -11,6 +11,11 @@
       data-filename="{{filename}}"
       data-caption="{{#if meta.caption}}{{meta.caption}}{{else}}{{filename}}{{/if}}"
       data-date-taken="{{date meta.date "M/D/YYYY, h:mm:ss A"}}"
+      data-width="{{meta.width}}"
+      data-height="{{meta.height}}"
+      data-duration="{{meta.duration}}"
+      data-video-codec="{{meta.videoCodec}}"
+      data-bitrate="{{meta.bitrate}}"
 
       {{#if meta.exif}}
         data-fnumber="{{meta.exif.FNumber}}"
@@ -50,6 +55,8 @@
     data-filename="{{filename}}"
     data-caption="{{#if meta.caption}}{{meta.caption}}{{else}}{{filename}}{{/if}}"
     data-date-taken="{{date meta.date "M/D/YYYY, h:mm:ss A"}}"
+    data-width="{{meta.width}}"
+    data-height="{{meta.height}}"
 
     {{#if meta.exif}}
       data-fnumber="{{meta.exif.FNumber}}"
