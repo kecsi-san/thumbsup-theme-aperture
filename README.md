@@ -1,26 +1,26 @@
-# Photo Archive Theme
+# thumbsup-theme-photoarchive2
 
-Easily turn folders of photos into static photo website
+A custom [thumbsup](https://thumbsup.github.io/) theme for a private, self-hosted family photo gallery — a fully static site (HTML/CSS/JS, no backend) generated from folders of photos and videos, with a modern lightbox viewer and dark/light theming.
 
-## Demo
+## Features
 
-Demo: https://gallerybeta.chaosarium.xyz/
+- **[lightGallery](https://www.lightgalleryjs.com/) lightbox** with zoom, thumbnail strip, autoplay, video playback, and rotate/flip view controls (view-only — doesn't modify source files)
+- **EXIF/GPS info sidebar** — a persistent panel (not lightGallery's default bottom caption bar) showing filename, date taken, resolution, camera/GPS metadata for photos, and duration/codec/bitrate for videos
+- **Dark/light + black & white toggles**
+- **[justifiedGallery](https://miromannino.github.io/Justified-Gallery/)-based responsive layout** for both the home page's album covers and in-album photo/video grids — natural aspect ratio, no fixed cropping, including for panoramas and portrait shots
+- Album covers show title/photo count/last-updated as a hover caption overlay
+- Full video support: thumbnails with a play-icon overlay, captions, and info-panel metadata, matching photos
+- Slim top bar with site title + theme controls, breadcrumbs below
 
-![Capture d’écran 2022-12-27 at 23 36 52](https://user-images.githubusercontent.com/38693485/209758196-c231e82e-3fa3-4cc4-b6e0-01445e8e7040.jpg)
+## Requirements
 
-Note that video support and pagination are not yet tested.
+- [thumbsup](https://thumbsup.github.io/) installed globally: `npm install -g thumbsup`
+- `npm install moment` in your working directory — date/time parsing depends on it
+- **Three small patches to the globally-installed `thumbsup` package itself**, documented in [`thumbsup-patches/`](thumbsup-patches/README.md) (with a README explaining each one and `patch -p1` instructions). Not optional for full functionality — without them, video timestamps can be wrong (QuickTime UTC handling), the info panel is missing duration/codec/bitrate for videos, and album sort order can be thrown off by bad EXIF dates. Reapply after any `thumbsup` upgrade/reinstall.
 
-## How to use
+## Input structure
 
-### Dependencies
-
-Install [thumbsup](https://thumbsup.github.io/) and its dependencies.
-
-Run `npm install moment` in the working directory. Time parsing depends on this.
-
-### Input Structure
-
-Structure the input folder in a way that folders containing photos are albums. An album is allowed to contain subalbums. Example:
+Folders containing photos/videos are albums; an album may contain subalbums:
 
 ```txt
 input
@@ -40,69 +40,53 @@ input
 └── standalone2.jpg
 ```
 
-Use the `IPTC - Content > Description` metadata to add captions for photos
+Use the `IPTC - Content > Description` metadata field to add photo captions.
 
-### Configuration
-
-Create a `config.json` file somewhere with the following information:
+## Configuration
 
 ```json
 {
-    "input": ".../input", // path to photo input folder
-    "output": ".../output", // where to generate output
+    "input": ".../input",
+    "output": ".../output",
 
-    // See https://thumbsup.github.io/docs/3-configuration/cheat-sheet/ 
+    // See https://thumbsup.github.io/docs/3-configuration/cheat-sheet/
     // for what these do
-    "small-size": "300", 
+    "small-size": "300",
     "large-size": "1200",
     "cleanup": "false",
     "album-page-size": "0",
     "albums-output-folder": "albums",
 
-    // If you want to watermark your photos
-    "watermark": ".../watermark.png", // path to watermark png
-    "watermark-position": "SouthEast", // location
+    "theme-path": ".../thumbsup-theme-photoarchive2",
 
-    "theme-path": ".../archive", // path to the root of this repo
-
-    "title": "PhotoArchive", // Website title
-    "footer": "these are placeholder images from unsplash", // website footer
-
-    "dummy": "dummy" // this does nothing (*ﾟ▽ﾟ*)
+    "title": "My Gallery",
+    "footer": "footer text"
 }
 ```
 
-### Build
-
-Then run the following to generate static website
+## Build
 
 ```bash
 thumbsup --config "path/to/config.json"
 ```
 
-### Customise theme
+## Customizing further
 
-Motify any `.hbs` or `.less` file. 
+Edit any `.hbs` or `.less` file — see the [thumbsup theme documentation](https://thumbsup.github.io/docs/4-themes/create/).
 
-See [thumbup documentation](https://thumbsup.github.io/docs/4-themes/create/).
+## Deployment
 
-### Random
+Any static-site host works — this repo's own gallery is synced to S3 after each build.
 
-It's possible to specify album preview images. See [here](https://github.com/thumbsup/thumbsup/pull/318)
+## License
 
-### Deployment
+Template files (everything outside `public/`) are MIT.
 
-Any platform for deploying static website should work. Some ideas:
-- Netlify
-- GitHub Pages
-- Wunderbucket 
+Libraries used:
+- thumbsup — MIT
+- lightGallery — GNU GPL license v3
+- justifiedGallery — MIT
 
-## Licence
+## Credits
 
-Template files (i.e. those not in `public`) under MIT.
-
-Libraries:
-
-- Thumbsup is under MIT
-- lightGallery is under GNU GPL license v3
-- Justified Gallery is under MIT
+Originally forked from [chaosarium/PhotoArchive](https://github.com/chaosarium/PhotoArchive) — thank you to [@chaosarium](https://github.com/chaosarium) for the original theme this was built on top of.
