@@ -383,12 +383,15 @@ img {
   border: none;
 }
 
-// justifiedGallery.min.css only defines the caption show/hide rules for
-// `> a`, `> div` and `> figure` entries (base theme.less already covers
-// their opacity), not `> li` - without these, the `.caption` div that
-// justifiedGallery auto-creates from the thumbnail's alt text for video
-// tiles exists in the DOM but is never actually displayed.
-.justified-gallery>li>.caption {
+// justifiedGallery.min.css (v3.8.1, loaded from CDN in album.hbs) only
+// defines the caption show/hide rules for `> a`, `> div` and `> figure`
+// entries (base theme.less already covers their opacity), not `> li` -
+// without these, the `.jg-caption` div that justifiedGallery auto-creates
+// from the thumbnail's alt text for video tiles exists in the DOM but is
+// never actually displayed. Class names must match v3.8.1's `jg-` prefix
+// (`jg-caption`/`jg-caption-visible`), not the unprefixed names used by
+// older justifiedGallery versions.
+.justified-gallery>li>.jg-caption {
   display: none;
   position: absolute;
   bottom: 0;
@@ -403,7 +406,7 @@ img {
   font-family: sans-serif;
 }
 
-.justified-gallery>li>.caption.caption-visible {
+.justified-gallery>li>.jg-caption.jg-caption-visible {
   display: initial;
   opacity: 0.7;
   transition: opacity 500ms ease-in;
