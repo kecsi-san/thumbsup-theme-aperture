@@ -1,0 +1,17 @@
+<details class="album-tree">
+  <summary>Album index by year ({{album.albums.length}} years)</summary>
+  <ul class="tree-years">
+    {{#each album.albums}}
+    <li>
+      <details class="tree-year">
+        <summary><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{albums.length}})</span></summary>
+        <ul class="tree-albums">
+          {{#each albums}}
+          <li><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{stats.photos}})</span></li>
+          {{/each}}
+        </ul>
+      </details>
+    </li>
+    {{/each}}
+  </ul>
+</details>

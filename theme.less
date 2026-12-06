@@ -512,3 +512,34 @@ div.lg-container {
 .lg-media-overlap .lg-sub-html {
   background-image: none;
 }
+// ALBUM TREE (home page)
+.album-tree {
+  margin-bottom: @gap-size;
+  border: 1px solid var(--muted);
+  padding: 0.5em 1em;
+
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0.5em 0 0 0;
+    padding-left: 1.2em;
+  }
+
+  .tree-years {
+    padding-left: 0;
+    columns: 1;
+  }
+
+  .tree-albums li {
+    padding: 0.15em 0;
+  }
+
+  .tree-count {
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+}

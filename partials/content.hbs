@@ -25,6 +25,11 @@
     </div>
     {{/if}}
 
+    <!-- Collapsed year/album tree (home page only) -->
+    {{#if album.home}}{{#if album.albums}}
+      {{> album-tree}}
+    {{/if}}{{/if}}
+
     <!-- Subalbums -->
     {{#if album.albums}}
       <div id="albums" class="justified-gallery">
