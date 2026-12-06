@@ -877,3 +877,61 @@ footer { text-align: center; font-size: 0.85em; padding: @gap-size 0; }
 // keep collage covers at their aspect ratio even with very tall photos
 .year-card-cover { min-height: 0; overflow: hidden; }
 .year-card-cover img { max-width: 100%; max-height: 100%; }
+
+
+// GROUPED CONTROL BAR (views | theme | B&W) in the top bar
+.control-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--surface);
+
+  .view-switch {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    gap: 2px;
+    button {
+      border: 0 !important;
+      border-radius: 7px;
+      padding: 0.4em 0.6em;
+    }
+  }
+
+  .control-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 4px 4px;
+    background: var(--muted);
+  }
+
+  #dark-mode-toggle, #BW-mode-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.4em 0.6em;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: var(--transition);
+    &:hover { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+    svg { width: 20px; height: 20px; }
+  }
+}
+
+// B&W mode on = highlighted like the active view
+html[data-BW='BW'] #BW-mode-toggle {
+  background: var(--accent);
+  svg { fill: #fff !important; }
+}
+
+@media (max-width: 700px) {
+  #topbar { padding: 10px 16px; }
+  .topbar-row { gap: 8px; }
+  .site-title { font-size: 17px; .brand-sub { display: none; } }
+  .control-bar {
+    .view-switch button, #dark-mode-toggle, #BW-mode-toggle { padding: 0.35em 0.45em; }
+    .view-switch button svg, #dark-mode-toggle svg, #BW-mode-toggle svg { width: 18px; height: 18px; }
+  }
+}
