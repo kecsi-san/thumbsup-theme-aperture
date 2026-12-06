@@ -38,14 +38,16 @@ module.exports = (year) => {
     part.forEach(a => (a.previews || []).forEach(p => {
       if (p && p.urls && p.urls.small && p.urls.small !== MISSING) pool.push(p)
     }))
-    const previews = sample(pool, 4)
+    const picked = sample(pool, 10)
+    const previews = picked.slice(0, 4)
     while (previews.length < 4) previews.push({ urls: { small: MISSING } })
     chunks.push({
       label: k === 1 ? year.title : `${year.title} ${prefix}${i + 1}`,
       url: year.url,
       count: part.length,
       albums: part,
-      previews
+      previews,
+      strip: picked
     })
   }
   return chunks

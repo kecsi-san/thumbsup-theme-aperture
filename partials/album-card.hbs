@@ -11,6 +11,7 @@
         <img src="{{relative previews.3.urls.small}}" alt="" loading="lazy">
     </a>
     {{/compare}}
+    <div class="year-card-strip">{{#each previews}}<img src="{{relative urls.small}}" alt="" loading="lazy">{{/each}}</div>
     <div class="year-card-text">
         <a class="year-card-title album-card-title" href="{{relative url}}">{{title}}</a>
         <span class="year-card-count">{{stats.photos}} photo{{#compare stats.photos '!==' 1}}s{{/compare}}{{#if stats.videos}}, {{stats.videos}} videos{{/if}}</span>

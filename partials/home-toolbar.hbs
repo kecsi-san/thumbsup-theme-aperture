@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   var saved = 'cards';
   try { saved = localStorage.getItem('album-view') || 'cards'; } catch (e) {}
-  if (['cards', 'list', 'mosaic'].indexOf(saved) < 0) saved = 'cards';
+  if (['cards', 'big', 'list', 'strip', 'mosaic'].indexOf(saved) < 0) saved = 'cards';
   setView(saved);
   for (var i = 0; i < buttons.length; i++) {
     buttons[i].addEventListener('click', function () { setView(this.getAttribute('data-view')); });

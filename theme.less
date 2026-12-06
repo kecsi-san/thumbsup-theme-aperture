@@ -935,3 +935,53 @@ html[data-BW='BW'] #BW-mode-toggle {
     .view-switch button svg, #dark-mode-toggle svg, #BW-mode-toggle svg { width: 18px; height: 18px; }
   }
 }
+
+// strip thumbnails: hidden except in the "strip" view
+.year-card-strip { display: none; }
+
+// VIEW: big - one large image per album (like thumbsup's "cards")
+#year-grid[data-view='big'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 36px;
+
+  .year-card-cover {
+    display: block;
+    aspect-ratio: 16 / 10;
+    img { width: 100%; height: 100%; object-fit: cover; }
+    img:nth-child(n+2) { display: none; }
+  }
+  .year-card-text { padding: 1em 1.3em 1.3em; }
+  .year-card-text .year-card-title { font-size: 1.4em; }
+}
+
+// VIEW: strip - a horizontal strip of small thumbnails per album (like thumbsup's "mosaic")
+#year-grid[data-view='strip'] {
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  .year-card { flex-direction: row; align-items: stretch; box-shadow: none; border: 1px solid var(--muted); }
+  .year-card-cover { display: none; }
+  .year-card-text { order: 1; flex: 0 0 240px; padding: 0.8em 1.1em; ul { display: none; } }
+  .year-card-strip {
+    order: 2;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+    overflow: hidden;
+    img {
+      height: 104px;
+      width: 140px;
+      flex: none;
+      object-fit: cover;
+      &[src$="public/missing.png"] { display: none; }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  #year-grid[data-view='strip'] .year-card { flex-direction: column; }
+  #year-grid[data-view='strip'] .year-card-text { flex: none; }
+  #year-grid[data-view='strip'] .year-card-strip { order: 1; }
+  #year-grid[data-view='strip'] .year-card-text { order: 2; }
+}
