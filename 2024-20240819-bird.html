@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, user-scalable=no" />
+      <title>Aperture demo - 20240819-bird</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lightgallery-bundle.min.css" integrity="sha512-nUqPe0+ak577sKSMThGcKJauRI7ENhKC2FQAOOmdyCYSrUh0GnwLsZNYqwilpMmplN+3nO3zso8CWUgu33BDag==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <link rel="stylesheet" href="public/core.css" />
+      <link rel="stylesheet" href="public/theme.css" />
+
+      <link rel="icon" type="image/png" href="public/icon.png">
+
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/css/justifiedGallery.min.css" integrity="sha512-CRFv/YVJyElHXTiMgnhWKd2f04Hd/BUJkwcyqYmlpL1ugSYW23nNRazLk960mlz7dugTrETCGGjcsnspPOS6qA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  </head>
+
+  <body>
+
+    <div id="container">
+    
+      <header id="topbar">
+        <div class="topbar-row">
+          <a class="site-title" href="index.html" title="Aperture demo">
+            <svg class="brand-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M14.3 2.9l-4.6 8M20.9 8.5H11.7M19.6 17.2l-4.6-8M9.7 21.1l4.6-8M3.1 15.5h9.2M4.4 6.8l4.6 8"/></svg>
+            <span class="brand-main">Aperture demo</span>
+          </a>
+          <div class="control-bar">
+            
+            <div id="dark-mode-toggle" title="Toggle Theme">
+        
+        <svg class="d-block-light d-none" onclick="switchTheme();"
+            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+            <path fill="none" d="M0 0h24v24H0z"/><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/>
+        </svg>
+    
+        <svg class="d-block-dark d-none" onclick="switchTheme();"
+            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+            <path fill="none" d="M0 0h24v24H0z"/><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>
+        </svg>
+    
+    </div>
+    
+    <script> 
+        // reference: https://lukelowrey.com/css-variable-theme-switcher/
+        
+    
+        var storedTheme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        if (storedTheme) {
+            document.documentElement.setAttribute('data-theme', storedTheme)
+        }
+    
+        function switchTheme() {
+            var currentTheme = document.documentElement.getAttribute("data-theme");
+            var targetTheme = "light";
+    
+            if (currentTheme === "light") {
+                targetTheme = "dark";
+            }
+    
+            document.documentElement.setAttribute('data-theme', targetTheme)
+            localStorage.setItem('theme', targetTheme);
+        };
+    </script> <div id="BW-mode-toggle" title="Toggle Black and White">
+        
+        <svg class="d-block-colour d-none" onclick="switchBW();"
+            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+            <path fill="none" d="M0 0h24v24H0z"/><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-2V6a6 6 0 1 1 0 12z"/>
+        </svg>
+    
+        <svg class="d-block-BW d-none" onclick="switchBW();"
+            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+            <path d="M12 2c5.522 0 10 3.978 10 8.889a5.558 5.558 0 0 1-5.556 5.555h-1.966c-.922 0-1.667.745-1.667 1.667 0 .422.167.811.422 1.1.267.3.434.689.434 1.122C13.667 21.256 12.9 22 12 22 6.478 22 2 17.522 2 12S6.478 2 12 2zm-1.189 16.111a3.664 3.664 0 0 1 3.667-3.667h1.966A3.558 3.558 0 0 0 20 10.89C20 7.139 16.468 4 12 4a8 8 0 0 0-.676 15.972 3.648 3.648 0 0 1-.513-1.86zM7.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+        </svg>
+    
+    </div>
+    
+    <script> 
+        reference: https://lukelowrey.com/css-variable-theme-switcher/
+        
+        var storedBW = localStorage.getItem('BW') || (window.matchMedia("(prefers-color-scheme: BW)").matches ? "BW" : "colour");
+        if (storedBW) {
+            document.documentElement.setAttribute('data-BW', storedBW)
+        } else {
+            document.documentElement.setAttribute('data-BW', "colour")
+        }
+    
+        function switchBW() {
+            var currentBW = document.documentElement.getAttribute("data-BW");
+            var targetBW = "colour";
+    
+            if (currentBW === "colour") {
+                targetBW = "BW";
+            }
+    
+            document.documentElement.setAttribute('data-BW', targetBW)
+            localStorage.setItem('BW', targetBW);
+        };
+    </script>
+    
+          </div>
+        </div>
+        <nav class="breadcrumbs"><a class="breadcrumb-item" href="index.html">Home</a>&nbsp;/&nbsp;<a class="breadcrumb-item" href="2024.html">2024</a>&nbsp;/&nbsp;        <a class="breadcrumb-item" href="2024-20240819-bird.html">20240819-bird</a></nav>
+      </header>
+    
+      <div id="content">
+    
+    
+        <!-- Collapsed year/album tree (home page and year pages) -->
+        
+    
+        <!-- Subalbums -->
+    
+        <!-- divider -->
+        
+    
+        <!-- Gallery -->
+        <div id="gallery">
+            
+              <a href="media/large/2024/20240819-bird/bird-1.jpg"
+                data-src="media/large/2024/20240819-bird/bird-1.jpg"
+                data-download-url="media/large/2024/20240819-bird/bird-1.jpg"
+            
+                data-filename="bird-1.jpg"
+                data-caption="bird-1.jpg"
+                data-date-taken="8/19/2024, 9:10:00 AM"
+                data-width="1200"
+                data-height="1048"
+            
+              >
+                <img src="media/small/2024/20240819-bird/bird-1.jpg"
+                      alt="bird-1.jpg"
+                      style="opacity: 1 !important;"
+                      />
+              </a>        
+              <a href="media/large/2024/20240819-bird/bird-2.jpg"
+                data-src="media/large/2024/20240819-bird/bird-2.jpg"
+                data-download-url="media/large/2024/20240819-bird/bird-2.jpg"
+            
+                data-filename="bird-2.jpg"
+                data-caption="bird-2.jpg"
+                data-date-taken="8/19/2024, 10:11:00 AM"
+                data-width="1200"
+                data-height="1096"
+            
+              >
+                <img src="media/small/2024/20240819-bird/bird-2.jpg"
+                      alt="bird-2.jpg"
+                      style="opacity: 1 !important;"
+                      />
+              </a>        
+              <a href="media/large/2024/20240819-bird/bird-3.jpg"
+                data-src="media/large/2024/20240819-bird/bird-3.jpg"
+                data-download-url="media/large/2024/20240819-bird/bird-3.jpg"
+            
+                data-filename="bird-3.jpg"
+                data-caption="bird-3.jpg"
+                data-date-taken="8/19/2024, 11:12:00 AM"
+                data-width="1200"
+                data-height="900"
+            
+              >
+                <img src="media/small/2024/20240819-bird/bird-3.jpg"
+                      alt="bird-3.jpg"
+                      style="opacity: 1 !important;"
+                      />
+              </a>    </div>
+    
+    
+        <hr>
+          <footer>
+            <p>Demo of the <a href="https://github.com/kecsi-san/thumbsup-theme-aperture">Aperture</a> theme for thumbsup. Photos are CC0 / public domain from Wikimedia Commons, see <a href="https://github.com/kecsi-san/thumbsup-theme-aperture/blob/master/demo/CREDITS.md">credits</a>.</p>
+          </footer>
+    
+      </div>
+    
+      <!-- Pagination -->
+    
+    </div>
+
+    <!-- jquery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    <!-- LightGallery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/lightgallery.min.js" integrity="sha512-jEJ0OA9fwz5wUn6rVfGhAXiiCSGrjYCwtQRUwI/wRGEuWRZxrnxoeDoNc+Pnhx8qwKVHs2BRQrVR9RE6T4UHBg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/zoom/lg-zoom.min.js" integrity="sha512-BLW2Jrofiqm6m7JhkQDIh2olT0EBI58+hIL/AXWvo8gOXKmsNlU6myJyEkTy6rOAAZjn0032FRk8sl9RgXPYIQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/rotate/lg-rotate.min.js" integrity="sha512-hmy1UozeMGRd6LjMO6S+uWsVJ5dsyLWOcolgvg1scR7o9+uXjSCGzx2bS855JI/o1C6vStutQ+UfW2F0PCid2Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/thumbnail/lg-thumbnail.min.js" integrity="sha512-VBbe8aA3uiK90EUKJnZ4iEs0lKXRhzaAXL8CIHWYReUwULzxkOSxlNixn41OLdX0R1KNP23/s76YPyeRhE6P+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/autoplay/lg-autoplay.min.js" integrity="sha512-1YRlp9jO1ermVx9E3UzfBwoo88ODK0i9l2C2lNoZwCZAzvRdA+O0Lm00bUfkIf/A1esj4OK9yZ3yfgfa+FcYwg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/video/lg-video.min.js" integrity="sha512-Eo7d/1I/2Yywxw/unjfX06Q+owD82+3ign70yHtNTajId+C3CcHeqb+XP/a+uq/Fhrrkf8MeBcBiZqoMASFiiw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="text/javascript">
+      var gallery = document.getElementById('gallery');
+      var currentMap = null;
+
+      // Independent info panel appended directly to <body> - deliberately
+      // NOT using lightGallery's data-sub-html/.lg-sub-html mechanism,
+      // since that element is animated/repositioned by lightGallery's own
+      // JS for its default bottom-caption-bar use case, which fights any
+      // attempt to turn it into a persistent full-height sidebar.
+      var infoPanel = document.createElement('div');
+      infoPanel.className = 'lg-info-panel';
+      infoPanel.innerHTML =
+        '<div class="lg-info-header">' +
+          '<h3>Image Information</h3>' +
+          '<button type="button" class="lg-info-close-btn" aria-label="Close photo info">&times;</button>' +
+        '</div>' +
+        '<div class="lg-info-body"></div>';
+      document.body.appendChild(infoPanel);
+      infoPanel.querySelector('.lg-info-close-btn').addEventListener('click', function () {
+        setInfoVisible(false);
+      });
+
+      function escapeHtml (str) {
+        var div = document.createElement('div');
+        div.textContent = str == null ? '' : str;
+        return div.innerHTML;
+      }
+
+      function fieldRow (label, value) {
+        if (!value) return '';
+        return '<p><span class="label">' + label + ':</span> ' + escapeHtml(value) + '</p>';
+      }
+
+      // Reads the data-* attributes (already rendered server-side per
+      // photo) off the original thumbnail element for the given slide
+      // index, and renders them into the info panel body.
+      function renderInfoPanel (index) {
+        var items = gallery.querySelectorAll(':scope > a, :scope > li');
+        var el = items[index];
+        var body = infoPanel.querySelector('.lg-info-body');
+        if (!el) { body.innerHTML = ''; return; }
+        infoPanel.querySelector('.lg-info-header h3').textContent =
+          el.tagName === 'LI' ? 'Video Information' : 'Image Information';
+        var d = el.dataset;
+        var html = '';
+        html += fieldRow('Filename', d.caption);
+        html += fieldRow('Date Taken', d.dateTaken);
+        html += fieldRow('Resolution', (d.width && d.height) ? (d.width + ' × ' + d.height) : '');
+        html += fieldRow('Duration', d.duration);
+        html += fieldRow('Video Codec', d.videoCodec);
+        html += fieldRow('Bitrate', d.bitrate);
+        html += fieldRow('Aperture', d.fnumber ? 'f/' + d.fnumber : '');
+        html += fieldRow('Exposure', d.exposuretime ? d.exposuretime + ' sec' : '');
+        html += fieldRow('ISO', d.isospeedratings);
+        html += fieldRow('Focal Length', d.focallength);
+        html += fieldRow('Model', d.model);
+        html += fieldRow('Make', d.make);
+        if (d.gpslatitude) {
+          html += '<hr>';
+          html += fieldRow('Latitude', d.gpslatitude + ' ' + (d.gpslatituderef || ''));
+          html += fieldRow('Longitude', d.gpslongitude + ' ' + (d.gpslongituderef || ''));
+          html += fieldRow('Altitude', d.gpsaltitude);
+          html += '<div class="lg-map" data-lat="' + d.gpslatitude + '" data-lon="' + d.gpslongitude + '"></div>';
+        }
+        body.innerHTML = html;
+      }
+
+      function setInfoVisible (visible) {
+        infoPanel.classList.toggle('lg-info-panel-open', visible);
+        var outer = document.querySelector('.lg-outer');
+        if (outer) outer.classList.toggle('lg-info-visible', visible);
+        if (visible) {
+          initMapIfPresent();
+        }
+        // The sidebar claims/releases width from the image area -
+        // nudge lightGallery to recompute the image size for it.
+        setTimeout(function () {
+          window.dispatchEvent(new Event('resize'));
+        }, 260);
+      }
+
+      // (Re)creates the Leaflet map for the currently displayed photo,
+      // only while the info panel is actually visible - Leaflet can't
+      // size itself correctly inside a display:none container.
+      function initMapIfPresent () {
+        if (!infoPanel.classList.contains('lg-info-panel-open')) return;
+        if (currentMap) {
+          currentMap.remove();
+          currentMap = null;
+        }
+        var mapEl = infoPanel.querySelector('.lg-map');
+        if (!mapEl) return;
+        var lat = parseFloat(mapEl.getAttribute('data-lat'));
+        var lon = parseFloat(mapEl.getAttribute('data-lon'));
+        if (isNaN(lat) || isNaN(lon)) return;
+        currentMap = L.map(mapEl).setView([lat, lon], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(currentMap);
+        L.marker([lat, lon]).addTo(currentMap);
+      }
+
+      // Custom info-toggle button in the toolbar, placed right before
+      // the close icon (matches: play, download, info, close)
+      gallery.addEventListener('lgAfterOpen', function () {
+        var toolbar = document.querySelector('.lg-toolbar');
+        var closeBtn = toolbar && toolbar.querySelector('.lg-close');
+        if (toolbar && !toolbar.querySelector('.lg-info-toggle-btn')) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lg-icon lg-info-toggle-btn';
+          btn.setAttribute('aria-label', 'Toggle photo info');
+          btn.innerHTML = '&#9432;';
+          btn.addEventListener('click', function () {
+            setInfoVisible(!infoPanel.classList.contains('lg-info-panel-open'));
+          });
+          toolbar.insertBefore(btn, closeBtn || null);
+        }
+        renderInfoPanel(0);
+      });
+
+      // Hide the panel again once the lightbox itself closes
+      gallery.addEventListener('lgAfterClose', function () {
+        setInfoVisible(false);
+      });
+
+      // Re-render the info panel and map whenever the slide changes
+      gallery.addEventListener('lgAfterSlide', function (event) {
+        renderInfoPanel(event.detail.index);
+        initMapIfPresent();
+      });
+
+      lightGallery(gallery, {
+        speed: 400,
+        loop : false,
+        controls: true,
+        counter: true,
+        download: true,
+        licenseKey: "GNU GPL license v3", // not for commercial use!
+
+        thumbnail: true,
+        toggleThumb: true,
+        animateThumb: true,
+        allowMediaOverlap: true,
+        enableThumbDrag: true,
+        thumbWidth: 75,
+        thumbHeight: "50px",
+
+        autoplay: false,
+        progressBar: true,
+        autoplayControls: true,
+
+        rotate: true,
+        rotateLeft: true,
+        rotateRight: true,
+        flipHorizontal: true,
+        flipVertical: true,
+
+        plugins: [lgZoom, lgThumbnail, lgAutoplay, lgVideo, lgRotate]
+      });
+      console.log("started lightgallery")
+    </script>
+
+    <!-- Justified gallery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js" integrity="sha512-8dQZtymfQeDiZ4bBCFhrKZhDcZir15MqnEDBRiR6ReIVHLcdnCyJrhPIS0QifLGuMkFZsw9QMNeD9JtiLwieTQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+      $("#gallery").justifiedGallery({
+        rowHeight: 240,
+        maxRowHeight: "200%",
+        lastRow: 'nojustify',
+        margins: 32,
+        captions: true,
+        border: 0,
+        cssAnimation: true,
+        selector: 'a, div:not(.spinner), li',
+
+      });
+      console.log("started justifiedGallery")
+
+      $("#albums").justifiedGallery({
+        rowHeight: 260,
+        maxRowHeight: "200%",
+        lastRow: 'nojustify',
+        margins: 32,
+        captions: true,
+        border: 0,
+        cssAnimation: true,
+      });
+      console.log("started justifiedGallery for albums")
+    </script>
+
+
+  </body>
+</html>
