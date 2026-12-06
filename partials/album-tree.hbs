@@ -1,9 +1,9 @@
 <details class="album-tree">
-  <summary>Album index by year ({{album.albums.length}} years)</summary>
+  <summary>Album index by year ({{home.albums.length}} years)</summary>
   <ul class="tree-years">
-    {{#each album.albums}}
-    <li>
-      <details class="tree-year">
+    {{#each home.albums}}
+    <li class="tree-year-item{{#compare url '===' @root.album.url}} current{{/compare}}">
+      <details class="tree-year"{{#compare url '===' @root.album.url}} open{{/compare}}>
         <summary><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{albums.length}} albums)</span></summary>
         <ul class="tree-albums">
           {{#each albums}}

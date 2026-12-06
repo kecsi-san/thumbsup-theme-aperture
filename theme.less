@@ -512,34 +512,47 @@ div.lg-container {
 .lg-media-overlap .lg-sub-html {
   background-image: none;
 }
-// ALBUM TREE (home page)
+// ALBUM TREE (home + year pages)
 .album-tree {
   margin-bottom: @gap-size;
   border: 1px solid var(--muted);
-  padding: 0.5em 1em;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 8%, transparent);
 
-  summary {
+  > summary {
     cursor: pointer;
     font-weight: bold;
+    padding: 0.7em 1em;
+    list-style-position: inside;
+    &:hover { background: color-mix(in srgb, var(--muted) 18%, transparent); }
+  }
+  &[open] > summary { border-bottom: 1px solid var(--muted); }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  .tree-year-item {
+    border-bottom: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+    &:last-child { border-bottom: 0; }
+    &:nth-child(even) { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+    &.current { border-left: 4px solid var(--tertiary); }
   }
 
-  ul {
-    list-style: none;
-    margin: 0.5em 0 0 0;
-    padding-left: 1.2em;
+  .tree-year > summary {
+    cursor: pointer;
+    padding: 0.5em 1em;
+    &:hover { background: color-mix(in srgb, var(--muted) 18%, transparent); }
   }
 
-  .tree-years {
-    padding-left: 0;
-    columns: 1;
-  }
-
-  .tree-albums li {
-    padding: 0.15em 0;
+  .tree-albums {
+    padding: 0.2em 1em 0.6em 2.4em;
+    li { padding: 0.2em 0; border-top: 1px dotted color-mix(in srgb, var(--muted) 40%, transparent); }
+    li:first-child { border-top: 0; }
   }
 
   .tree-count {
     color: var(--muted);
     font-size: 0.85em;
+    margin-left: 0.3em;
   }
 }

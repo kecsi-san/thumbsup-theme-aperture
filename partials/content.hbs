@@ -25,10 +25,10 @@
     </div>
     {{/if}}
 
-    <!-- Collapsed year/album tree (home page only) -->
-    {{#if album.home}}{{#if album.albums}}
+    <!-- Collapsed year/album tree (home page and year pages) -->
+    {{#compare album.depth '<=' 1}}{{#if home.albums}}
       {{> album-tree}}
-    {{/if}}{{/if}}
+    {{/if}}{{/compare}}
 
     <!-- Subalbums -->
     {{#if album.albums}}
