@@ -36,10 +36,8 @@
         {{#each album.albums}}{{#each (yearChunks this)}}{{> year-card}}{{/each}}{{/each}}
       </div>
     {{else if album.albums}}
-      <div id="albums" class="justified-gallery">
-        {{#each album.albums~}}
-          {{> subalbum}}
-        {{~/each}}
+      <div id="year-grid">
+        {{#each album.albums}}{{> album-card}}{{/each}}
       </div>
     {{/if}}
 

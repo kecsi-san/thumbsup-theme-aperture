@@ -1,0 +1,18 @@
+<div class="year-card">
+    {{#compare previews.3.urls.small '===' 'public/missing.png'}}
+    <a class="year-card-cover single" href="{{relative url}}">
+        <img src="{{relative previews.0.urls.small}}" alt="" loading="lazy">
+    </a>
+    {{else}}
+    <a class="year-card-cover" href="{{relative url}}">
+        <img src="{{relative previews.0.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.1.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.2.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.3.urls.small}}" alt="" loading="lazy">
+    </a>
+    {{/compare}}
+    <div class="year-card-text">
+        <a class="year-card-title album-card-title" href="{{relative url}}">{{title}}</a>
+        <span class="year-card-count">{{stats.photos}} photo{{#compare stats.photos '!==' 1}}s{{/compare}}{{#if stats.videos}}, {{stats.videos}} videos{{/if}}</span>
+    </div>
+</div>
