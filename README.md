@@ -1,92 +1,127 @@
-# thumbsup-theme-photoarchive2
+# Aperture
 
-A custom [thumbsup](https://thumbsup.github.io/) theme for a private, self-hosted family photo gallery — a fully static site (HTML/CSS/JS, no backend) generated from folders of photos and videos, with a modern lightbox viewer and dark/light theming.
+A modern theme for [thumbsup](https://thumbsup.github.io/) that turns a large, year-organised photo and video archive into a fast, fully static gallery (plain HTML/CSS/JS, no backend). It is built for archives with thousands of photos across many years: you can browse by year, search every folder instantly, and switch between five different ways of looking at the albums.
+
+Aperture started as a fork of [PhotoArchive](https://github.com/chaosarium/PhotoArchive) and has since been rewritten around navigation of big archives.
 
 ## Features
 
-- **[lightGallery](https://www.lightgalleryjs.com/) lightbox** with zoom, thumbnail strip, autoplay, video playback, and rotate/flip view controls (view-only — doesn't modify source files)
-- **EXIF/GPS info sidebar** — a persistent panel (not lightGallery's default bottom caption bar) showing filename, date taken, resolution, camera/GPS metadata for photos, and duration/codec/bitrate for videos
-- **Dark/light + black & white toggles**
-- **[justifiedGallery](https://miromannino.github.io/Justified-Gallery/)-based responsive layout** for both the home page's album covers and in-album photo/video grids — natural aspect ratio, no fixed cropping, including for panoramas and portrait shots
-- Album covers show title/photo count/last-updated as a hover caption overlay
-- Full video support: thumbnails with a play-icon overlay, captions, and info-panel metadata, matching photos
-- Slim top bar with site title + theme controls, breadcrumbs below
+### Navigating a big archive
+
+- **Year cards on the home page.** Each year is a card with a 2×2 collage of four random photos and a bullet list of its albums (at most 10). Busy years are split automatically: up to 10 albums stays one card, 11–20 becomes `H1`/`H2`, 21–40 becomes `Q1`–`Q4`, and anything larger is split into parts of about 10.
+- **Live search.** One search box filters the collapsed index and the cards together. It ignores case and accents (`orbottyan` finds `Orbottyán`), matches album names and years, and opens the matching parts of the index.
+- **Collapsible album index.** A closed-by-default tree of every year and every folder with photo counts. Year pages show a matching list for that year only.
+- **Five views**, switchable from the top bar and remembered per browser:
+
+  | View | What it shows | Similar to thumbsup theme |
+  |---|---|---|
+  | Cards | 2×2 collage, title and album list | classic |
+  | Big cards | one large image per album | cards |
+  | List | one compact row per card with a small icon | – |
+  | Strips | a horizontal strip of up to 10 small thumbnails per album | mosaic |
+  | Mosaic | square collages only, title on hover | – |
+
+- **Album pages** use the same card design. Albums with fewer than four photos show a single photo instead of a collage.
+
+### Viewing photos and videos
+
+- [lightGallery](https://www.lightgalleryjs.com/) lightbox: zoom, thumbnail strip, autoplay, video playback, rotate/flip (view-only, source files are never modified).
+- Info sidebar with filename, date, resolution, camera and GPS (with a map) for photos, and duration, codec and bitrate for videos.
+- Full video support: thumbnails with a play icon, captions, and metadata.
+- [justifiedGallery](https://miromannino.github.io/Justified-Gallery/) photo grids that keep natural aspect ratios, including panoramas and portraits.
+
+### Look and feel
+
+- Clean, minimal design with a translucent sticky top bar and one grouped control bar: view switch, light/dark theme, and black-and-white mode.
+- Light and dark themes (follows the system setting until you choose one) and a black-and-white mode that shows colour on hover.
+- Responsive down to phone width.
 
 ## Requirements
 
-- [thumbsup](https://thumbsup.github.io/) installed globally: `npm install -g thumbsup`
-- `npm install moment` in your working directory — date/time parsing depends on it
-- **Three small patches to the globally-installed `thumbsup` package itself**, documented in [`thumbsup-patches/`](thumbsup-patches/README.md) (with a README explaining each one and `patch -p1` instructions). Not optional for full functionality — without them, video timestamps can be wrong (QuickTime UTC handling), the info panel is missing duration/codec/bitrate for videos, and album sort order can be thrown off by bad EXIF dates. Reapply after any `thumbsup` upgrade/reinstall.
+- [thumbsup](https://thumbsup.github.io/) installed globally (`npm install -g thumbsup`). Developed against thumbsup 2.18.0 on Node.js 22.
+- `npm install moment` in the theme folder (date formatting).
+- **Three small patches to the global thumbsup package**, in [`thumbsup-patches/`](thumbsup-patches/README.md). They fix QuickTime video timestamps, add duration/codec/bitrate to video metadata, and sort albums by the date in the folder name instead of unreliable EXIF dates. Without them the theme still builds, but video times can be wrong and album order can be thrown off. Reapply them after any thumbsup upgrade.
 
-## Input structure
+## Folder layout
 
-Folders containing photos/videos are albums; an album may contain subalbums:
+Aperture works best with year folders that contain album folders, named with a date prefix:
 
 ```txt
-input
-├── album1
-│   ├── group1
-│   │   ├── pic1.jpg
-│   │   └── pic2.jpg
-│   └── group2
-│       ├── pic3.jpg
-│       ├── pic4.jpg
-│       └── pic5.jpg
-├── album2
-│   ├── pic6.jpeg
-│   ├── pic7.jpg
-│   └── pic8.jpg
-├── standalone1.jpg
-└── standalone2.jpg
+originals
+├── 2025
+│   ├── 20250118-naszaly
+│   ├── 20250627-29-tokaj
+│   └── 202505-orbottyan
+└── 2026
+    ├── 20260322-vivicitta
+    └── 20261205-budapest
 ```
 
-Use the `IPTC - Content > Description` metadata field to add photo captions.
+The home page shows the first level (years) and the year pages show the second level (albums). Albums are sorted by the date in the folder name (`YYYYMMDD-`, `YYYYMM-`, or a bare `YYYY`), newest first. Photo captions come from the IPTC `Description` field.
 
 ## Configuration
 
+Example `thumbsup-config.json`:
+
 ```json
 {
-    "input": ".../input",
-    "output": ".../output",
-
-    // See https://thumbsup.github.io/docs/3-configuration/cheat-sheet/
-    // for what these do
-    "small-size": "300",
-    "large-size": "1200",
-    "cleanup": "false",
-    "album-page-size": "0",
-    "albums-output-folder": "albums",
-
-    "theme-path": ".../thumbsup-theme-photoarchive2",
-
-    "title": "My Gallery",
-    "footer": "footer text"
+  "input": "originals",
+  "output": "thumbsup",
+  "title": "My Photo Archive",
+  "theme-path": "/path/to/thumbsup-theme-aperture",
+  "thumb-size": 200,
+  "large-size": 1500,
+  "album-previews": "random",
+  "sort-albums-by": "start-date",
+  "sort-albums-direction": "desc",
+  "embed-exif": "true",
+  "cleanup": "true",
+  "footer": "Private photo album."
 }
 ```
+
+`"album-previews": "random"` matters: the collages and strips are drawn from each album's previews, so this setting makes them a random selection that changes on every rebuild. With the default (`first`) every cover would show the first photos of each folder.
+
+The `title` is used for the browser tab and the tooltip of the logo; `footer` is shown at the bottom of every page. The wordmark in the top bar is fixed in `partials/content.hbs`.
 
 ## Build
 
 ```bash
-thumbsup --config "path/to/config.json"
+thumbsup --config thumbsup-config.json
 ```
 
-## Customizing further
+Any static host works. A typical deployment syncs the output folder to object storage:
 
-Edit any `.hbs` or `.less` file — see the [thumbsup theme documentation](https://thumbsup.github.io/docs/4-themes/create/).
+```bash
+aws s3 sync thumbsup/ s3://your-bucket/album/ --delete
+```
 
-## Deployment
+thumbsup does not remove pages for albums that were renamed or deleted, so a stale `.html` file can linger in the output folder. Delete it locally and the `--delete` sync removes it from the bucket too.
 
-Any static-site host works — this repo's own gallery is synced to S3 after each build.
+## Customizing
+
+| To change | Edit |
+|---|---|
+| Wordmark and top bar | `partials/content.hbs`, `.site-title` in `theme.less` |
+| Colours, radius, shadows | the CSS variables at the top of `theme.less` |
+| Year splitting (10 / H / Q rules) | `helpers/yearChunks.js` |
+| Home year cards | `partials/year-card.hbs` |
+| Album cards on year pages | `partials/album-card.hbs` |
+| Search and view switching | `partials/home-toolbar.hbs`, `partials/view-switch.hbs` |
+| Lightbox and info panel | `album.hbs` |
+
+There is no build step. See the [thumbsup theme documentation](https://thumbsup.github.io/docs/4-themes/create/) for how templates and partials work.
 
 ## License
 
 Template files (everything outside `public/`) are [MIT](LICENSE).
 
-Libraries used:
-- thumbsup — MIT
-- lightGallery — GNU GPL license v3
-- justifiedGallery — MIT
+Libraries loaded at runtime:
+- thumbsup, MIT
+- lightGallery, GPL v3
+- justifiedGallery, MIT
+- Leaflet, BSD-2-Clause (maps in the info panel)
 
 ## Credits
 
-Originally forked from [chaosarium/PhotoArchive](https://github.com/chaosarium/PhotoArchive) — thank you to [@chaosarium](https://github.com/chaosarium) for the original theme this was built on top of.
+Forked from [chaosarium/PhotoArchive](https://github.com/chaosarium/PhotoArchive). Thank you to [@chaosarium](https://github.com/chaosarium) for the original theme this grew from.
