@@ -1,0 +1,15 @@
+{
+  "input": "source",
+  "output": "site",
+  "theme-path": "..",
+  "title": "Aperture demo",
+  "thumb-size": 200,
+  "small-size": 400,
+  "large-size": 1000,
+  "photo-download": "resize",
+  "album-previews": "random",
+  "sort-albums-by": "start-date",
+  "sort-albums-direction": "desc",
+  "cleanup": true,
+  "footer": "Demo of the <a href=\"https://github.com/kecsi-san/thumbsup-theme-aperture\">Aperture</a> theme for thumbsup. Photos are CC0 / public domain from Wikimedia Commons, see <a href=\"https://github.com/kecsi-san/thumbsup-theme-aperture/blob/master/demo/CREDITS.md\">credits</a>."
+}

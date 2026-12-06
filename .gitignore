@@ -1,1 +1,5 @@
+demo/.cache/
+demo/.publish/
+demo/site/
+demo/source/
 node_modules/
