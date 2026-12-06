@@ -2,7 +2,10 @@
 
   <header id="topbar">
     <div class="topbar-row">
-      <a class="site-title" href="{{relative gallery.home.url}}">{{gallery.title}}</a>
+      <a class="site-title" href="{{relative gallery.home.url}}" title="{{gallery.title}}">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M14.3 2.9l-4.6 8M20.9 8.5H11.7M19.6 17.2l-4.6-8M9.7 21.1l4.6-8M3.1 15.5h9.2M4.4 6.8l4.6 8"/></svg>
+        <span class="brand-main">kepek</span><span class="brand-sub">.kecskemethy.hu</span>
+      </a>
       <div class="control-bar">
         {{> dark-light-toggle}} {{> BW-toggle}}
       </div>
@@ -27,6 +30,7 @@
 
     <!-- Collapsed year/album tree (home page and year pages) -->
     {{#compare album.depth "<=" 1}}{{#if album.albums}}
+      {{> home-toolbar}}
       {{> album-tree}}
     {{/if}}{{/compare}}
 

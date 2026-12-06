@@ -1,0 +1,92 @@
+<div class="toolbar">
+  <label class="search-box">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="album-search" type="search" placeholder="Search albums, e.g. orbottyan, 2019, szolos…" autocomplete="off">
+  </label>
+  <div class="view-switch" role="group" aria-label="View">
+    <button type="button" data-view="cards" title="Cards" aria-label="Cards">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </button>
+    <button type="button" data-view="list" title="List" aria-label="List">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+    </button>
+    <button type="button" data-view="mosaic" title="Mosaic" aria-label="Mosaic">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+    </button>
+  </div>
+</div>
+<p id="search-empty" class="search-empty" hidden>No albums match.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var grid = document.getElementById('year-grid');
+  var input = document.getElementById('album-search');
+  var tree = document.querySelector('.album-tree');
+  var empty = document.getElementById('search-empty');
+  var buttons = document.querySelectorAll('.view-switch button');
+
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  // ---- view switch (remembered per browser)
+  function setView(v) {
+    if (grid) grid.setAttribute('data-view', v);
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle('active', buttons[i].getAttribute('data-view') === v);
+    }
+    try { localStorage.setItem('album-view', v); } catch (e) {}
+  }
+  var saved = 'cards';
+  try { saved = localStorage.getItem('album-view') || 'cards'; } catch (e) {}
+  if (['cards', 'list', 'mosaic'].indexOf(saved) < 0) saved = 'cards';
+  setView(saved);
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
+  }
+
+  // ---- search: filters the index tree and the cards
+  function filter() {
+    var q = norm(input.value.trim());
+    var any = false;
+
+    if (tree) {
+      var years = tree.querySelectorAll('.tree-year-item');
+      var flat = tree.querySelectorAll('.tree-albums-only > li');
+      if (flat.length) {
+        var hits = 0;
+        flat.forEach(function (li) { var m = !q || norm(li.textContent).indexOf(q) >= 0; li.hidden = !m; if (m) hits++; });
+        if (q) tree.open = true;
+        if (hits) any = true;
+      }
+      years.forEach(function (y) {
+        var det = y.querySelector('details');
+        var yearMatch = q && norm(y.querySelector('summary a').textContent).indexOf(q) >= 0;
+        var hits = 0;
+        y.querySelectorAll('.tree-albums li').forEach(function (li) {
+          var m = !q || yearMatch || norm(li.textContent).indexOf(q) >= 0;
+          li.hidden = !m; if (m) hits++;
+        });
+        y.hidden = !!q && hits === 0;
+        if (q && hits) { det.open = true; any = true; }
+        if (!q) det.open = det.hasAttribute('data-keep');
+      });
+      if (q && (years.length || flat.length)) tree.open = true;
+    }
+
+    if (grid) {
+      var cards = grid.querySelectorAll('.year-card');
+      var shown = 0;
+      cards.forEach(function (c) {
+        var titleEl = c.querySelector('.year-card-title');
+        var titleMatch = !q || norm(titleEl.textContent).indexOf(q) >= 0;
+        var lis = c.querySelectorAll('li');
+        var hits = 0;
+        lis.forEach(function (li) { var m = !q || titleMatch || norm(li.textContent).indexOf(q) >= 0; li.hidden = !m; if (m) hits++; });
+        var m = !q || titleMatch || hits > 0 || (!lis.length && norm(c.textContent).indexOf(q) >= 0);
+        c.hidden = !m; if (m) shown++;
+      });
+      if (shown) any = true;
+    }
+    empty.hidden = !q || any;
+  }
+  input.addEventListener('input', filter);
+});
+</script>

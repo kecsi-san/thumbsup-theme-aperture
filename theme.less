@@ -752,3 +752,128 @@ footer { text-align: center; font-size: 0.85em; padding: @gap-size 0; }
   word-break: break-word;
 }
 .year-card-text .year-card-count { margin-left: 0; display: block; margin-top: 0.2em; }
+
+// BRAND
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  font-weight: 800;
+
+  .brand-mark { color: var(--accent); flex: none; transition: transform 600ms ease; }
+  &:hover .brand-mark { transform: rotate(90deg); }
+  .brand-sub { font-weight: 400; color: var(--tertiary); margin-left: -0.45em; }
+}
+
+// TOOLBAR (search + view switch)
+.toolbar {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  margin-bottom: 1em;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--tertiary);
+  transition: border-color var(--transition), box-shadow var(--transition);
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--foreground);
+    min-width: 0;
+  }
+}
+
+.view-switch {
+  display: inline-flex;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+
+  button {
+    border: 0;
+    background: transparent;
+    color: var(--tertiary);
+    padding: 0.5em 0.8em;
+    cursor: pointer;
+    display: inline-flex;
+    transition: var(--transition);
+    &:hover { color: var(--foreground); }
+    &.active { color: #fff; background: var(--accent); }
+    & + button { border-left: 1px solid var(--muted); }
+  }
+}
+
+.search-empty { color: var(--tertiary); margin: 0 0 1em; }
+
+// VIEW: list - one row per card, small icon + details
+#year-grid[data-view='list'] {
+  grid-template-columns: 1fr;
+  gap: 10px;
+
+  .year-card { flex-direction: row; align-items: center; box-shadow: none; border: 1px solid var(--muted); }
+  .year-card-cover { width: 72px; flex: none; aspect-ratio: 1; }
+  .year-card-text {
+    flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline;
+    gap: 0.2em 1em; padding: 0.5em 1em;
+  }
+  .year-card-title, .album-card-title { display: inline; font-size: 1.05em !important; }
+  .year-card-text .year-card-count { display: inline; margin: 0; }
+  .year-card-text ul {
+    flex: 1 1 100%; margin: 0; padding: 0; display: flex; gap: 0 1.2em;
+    overflow: hidden; white-space: nowrap;
+  }
+  .year-card-text li { flex: none; max-width: 22ch; font-size: 0.8em; }
+}
+
+// VIEW: mosaic - just the images, title on hover
+#year-grid[data-view='mosaic'] {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+
+  .year-card { position: relative; border-radius: 8px; }
+  .year-card-cover { aspect-ratio: 1; }
+  .year-card-text {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6em 0.8em 0.6em;
+    background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,0));
+    opacity: 0; transition: opacity var(--transition); pointer-events: none;
+    color: #fff;
+    .year-card-title { color: #fff; font-size: 1em; display: block; }
+    .year-card-count { color: rgba(255,255,255,.75); }
+    ul { display: none; }
+  }
+  .year-card:hover .year-card-text, .year-card:focus-within .year-card-text { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .site-title { font-size: 18px; }
+  #content { padding: 16px; }
+}
+
+#year-grid[data-view='mosaic'] { align-items: start; }
+
+// keep collage covers at their aspect ratio even with very tall photos
+.year-card-cover { min-height: 0; overflow: hidden; }
+.year-card-cover img { max-width: 100%; max-height: 100%; }
