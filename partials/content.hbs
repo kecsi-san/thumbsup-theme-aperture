@@ -26,7 +26,7 @@
     {{/if}}
 
     <!-- Collapsed year/album tree (home page and year pages) -->
-    {{#compare album.depth '<=' 1}}{{#if home.albums}}
+    {{#compare album.depth "<=" 1}}{{#if album.albums}}
       {{> album-tree}}
     {{/if}}{{/compare}}
 
