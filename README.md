@@ -132,6 +132,8 @@ demo/publish.sh    # force-pushes demo/site as a single commit to the gh-pages b
 
 GitHub Pages serves the `gh-pages` branch. The branch is generated output and is rewritten on every publish, so don't edit it by hand.
 
+**Recreate the demo yourself:** the `gh-pages` branch contains the sample `originals/`, the exact `thumbsup-config.json` and a step-by-step guide in its [README](https://github.com/kecsi-san/thumbsup-theme-aperture/tree/gh-pages#recreate-the-demo-site-locally), so you can rebuild the same site locally without running anything from `demo/`.
+
 ## License
 
 Template files (everything outside `public/`) are [MIT](LICENSE).
