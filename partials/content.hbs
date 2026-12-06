@@ -31,8 +31,12 @@
     {{/if}}{{/compare}}
 
     <!-- Subalbums -->
-    {{#if album.albums}}
-      <div id="albums" class="justified-gallery{{#if album.home}} home-albums{{/if}}">
+    {{#if album.home}}
+      <div id="year-grid">
+        {{#each album.albums}}{{#each (yearChunks this)}}{{> year-card}}{{/each}}{{/each}}
+      </div>
+    {{else if album.albums}}
+      <div id="albums" class="justified-gallery">
         {{#each album.albums~}}
           {{> subalbum}}
         {{~/each}}

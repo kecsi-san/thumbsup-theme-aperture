@@ -1,0 +1,16 @@
+<div class="year-card">
+    <a class="year-card-cover" href="{{relative url}}">
+        <img src="{{relative previews.0.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.1.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.2.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.3.urls.small}}" alt="" loading="lazy">
+    </a>
+    <div class="year-card-text">
+        <a class="year-card-title" href="{{relative url}}">{{label}}</a>
+        <span class="year-card-count">{{count}} albums</span>
+        <ul>
+            {{#each albums}}<li><a href="{{relative url}}">{{title}}</a></li>
+            {{/each}}
+        </ul>
+    </div>
+</div>
