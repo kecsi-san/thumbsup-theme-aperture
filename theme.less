@@ -13,21 +13,29 @@
 
 :root,
 html[data-theme='light'] {
-  --foreground: rgb(0, 0, 0);
-  --background: rgb(255, 255, 255);
-  --secondary: rgb(141, 141, 141);
-  --tertiary: rgb(177, 177, 177);
-  --muted: rgb(234, 234, 234);
-  --transition: 300ms ease-in-out;
+  --foreground: #16161a;
+  --background: #fafaf9;
+  --secondary: #52525b;
+  --tertiary: #71717a;
+  --muted: #dedde0;
+  --accent: #3b6fe0;
+  --surface: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08);
+  --radius: 12px;
+  --transition: 250ms ease;
 }
 
 html[data-theme='dark'] {
-  --foreground: rgb(255, 255, 255);
-  --background: rgb(0, 0, 0);
-  --secondary: rgb(198, 198, 198);
-  --tertiary: rgb(138, 138, 138);
-  --muted: rgb(55, 55, 55);
-  --transition: 300ms ease-in-out;
+  --foreground: #f4f4f5;
+  --background: #0c0c0f;
+  --secondary: #c4c4cc;
+  --tertiary: #9a9aa5;
+  --muted: #2b2b32;
+  --accent: #7ba2ff;
+  --surface: #17171c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .5);
+  --radius: 12px;
+  --transition: 250ms ease;
 }
 
 // LAYOUT
@@ -551,8 +559,70 @@ div.lg-container {
   }
 
   .tree-count {
-    color: var(--muted);
+    color: var(--tertiary);
     font-size: 0.85em;
     margin-left: 0.3em;
   }
+}
+
+// MODERN LOOK (overrides)
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+#topbar {
+  background-color: color-mix(in srgb, var(--background) 80%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--muted);
+}
+
+.site-title { font-size: 14px; letter-spacing: 0.1em; font-weight: 700; }
+
+.breadcrumbs {
+  font-size: 0.9em;
+  a { text-decoration: none; color: var(--tertiary); &:hover { color: var(--accent); } }
+  a:first-of-type { color: var(--secondary); &:hover { color: var(--accent); } }
+}
+
+#content { padding: @gap-size; max-width: 1800px; margin: 0 auto; }
+
+hr { border-top: 1px solid var(--muted); }
+
+// album cards
+#albums > a, #albums > div {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  &:hover { transform: translateY(-3px); }
+  img { transition: transform 500ms ease, filter var(--transition) !important; }
+  &:hover img { transform: translate(-50%, -50%) scale(1.05); }
+}
+#albums .caption {
+  background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0)) !important;
+  padding: 2.2em 0.9em 0.7em !important;
+  color: #fff;
+}
+
+// photo tiles
+#gallery > a, #gallery > div, #gallery > li {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+footer { text-align: center; font-size: 0.85em; padding: @gap-size 0; }
+.zip p a { color: var(--accent); text-decoration: underline; }
+.pagination a.page { padding: 0.3em 0.7em; border-radius: 6px; &.current { background: var(--accent); color: #fff; } }
+
+// tree accent
+.album-tree {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-color: var(--muted);
+  a:hover { color: var(--accent); }
+  .tree-year-item.current { border-left-color: var(--accent); }
+}
+
+// round the control icons' focus and respect reduced motion
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
