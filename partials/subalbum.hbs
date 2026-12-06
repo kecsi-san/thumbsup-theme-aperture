@@ -1,8 +1,10 @@
 <a class="album" href="{{relative url}}">
-    <img class="album-cover" src="{{relative previews.0.urls.small}}" alt="{{title}}">
-
-    <div class="caption">
-        <span class="album-title">{{title}}</span> <span class="album-count">({{stats.photos}})</span>
-        <span class="album-last-updated">{{monthYear stats.toDate}}</span>
+    {{!-- transparent 4:3 placeholder: gives justifiedGallery a uniform card shape; the 2x2 collage is drawn over it --}}
+    <img class="album-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3C/svg%3E" alt="{{title}}">
+    <div class="album-collage">
+        <img src="{{relative previews.0.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.1.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.2.urls.small}}" alt="" loading="lazy">
+        <img src="{{relative previews.3.urls.small}}" alt="" loading="lazy">
     </div>
 </a>

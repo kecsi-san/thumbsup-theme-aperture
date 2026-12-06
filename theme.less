@@ -637,3 +637,29 @@ footer { text-align: center; font-size: 0.85em; padding: @gap-size 0; }
   font-weight: 700;
   padding: 1.6em 0.9em 0.6em !important;
 }
+
+// 2x2 collage of 4 random photos as the album cover
+.album-collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2px;
+  background: var(--background);
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// albums with fewer than 4 photos: hide thumbsup's grey "missing" placeholder tiles
+.album-collage img[src$="public/missing.png"] {
+  visibility: hidden;
+}
+.album-collage { background: var(--muted); }
