@@ -8,6 +8,7 @@ rm -rf .publish && mkdir .publish
 cp -a site/. .publish/
 cp CREDITS.md .publish/CREDITS.md
 touch .publish/.nojekyll
+rm -f .publish/thumbsup.db* .publish/thumbsup.log   # local caches, not part of the site
 
 # the sample "originals" that thumbsup read as its input
 mkdir -p .publish/originals
