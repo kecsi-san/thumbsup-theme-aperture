@@ -4,7 +4,7 @@
     {{#each album.albums}}
     <li>
       <details class="tree-year">
-        <summary><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{albums.length}})</span></summary>
+        <summary><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{albums.length}} albums)</span></summary>
         <ul class="tree-albums">
           {{#each albums}}
           <li><a href="{{relative url}}">{{title}}</a> <span class="tree-count">({{stats.photos}})</span></li>
