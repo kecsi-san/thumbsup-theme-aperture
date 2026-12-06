@@ -1,7 +1,7 @@
 {
   "name": "thumbsup-theme-aperture",
-  "version": "1.0.0",
-  "description": "Custom thumbsup theme: lightGallery lightbox with EXIF/GPS sidebar, dark/light + B&W themes, justified photo grid, full video support",
+  "version": "2.0.0",
+  "description": "Aperture: modern thumbsup theme for large year-organised archives - year cards, live search, five views, lightGallery lightbox with EXIF/GPS sidebar, dark/light + B&W",
   "license": "MIT",
   "repository": {
     "type": "git",
